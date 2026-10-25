@@ -19,7 +19,7 @@ import com.github.nkinsp.clover.table.EntityMapper;
 public class EntityMapperManager {
 
 	
-	private  static Map<Class<?>, EntityMapper> entityMapperMap = new ConcurrentHashMap<Class<?>, EntityMapper>();
+	private  static final Map<Class<?>, EntityMapper> entityMapperMap = new ConcurrentHashMap<Class<?>, EntityMapper>();
 	
 	/**
 	 * 获取查询实体映射
@@ -28,17 +28,15 @@ public class EntityMapperManager {
 	 * @return
 	 */
 	public static EntityMapper getEntityMapper(Class<?> entityClass) {
-		
-		synchronized (entityClass) {
-			return entityMapperMap.computeIfAbsent(entityClass, clasz -> {
-				Map<String, Field> fieldMap = ClassUtils.getClassFieldMap(clasz);
-				List<EntityFieldInfo> columnMappers = Arrays.asList(BeanUtils.getPropertyDescriptors(clasz)).stream()
-						.map(PropertyDescriptor::getName).filter(name -> fieldMap.containsKey(name))
-						.map(name -> fieldMap.get(name)).map(field -> EntityFieldInfo.create(clasz, field))
-						.collect(Collectors.toList());
-				return new EntityMapper(clasz, columnMappers);
-			});
-		}
+
+		return entityMapperMap.computeIfAbsent(entityClass, clasz -> {
+			Map<String, Field> fieldMap = ClassUtils.getClassFieldMap(clasz);
+			List<EntityFieldInfo> columnMappers = Arrays.stream(BeanUtils.getPropertyDescriptors(clasz))
+					.map(PropertyDescriptor::getName).filter(fieldMap::containsKey)
+					.map(fieldMap::get).map(field -> EntityFieldInfo.create(clasz, field))
+					.collect(Collectors.toList());
+			return new EntityMapper(clasz, columnMappers);
+		});
 		
 
 

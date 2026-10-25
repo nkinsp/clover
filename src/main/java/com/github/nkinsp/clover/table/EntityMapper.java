@@ -14,16 +14,16 @@ public class EntityMapper {
 	@Getter
 	private List<EntityFieldInfo> entityFieldInfos;
 	
-	private Map<String, EntityFieldInfo> filedNameMap;
+	private final Map<String, EntityFieldInfo> filedNameMap;
 	
-	private Map<String, EntityFieldInfo> columnNameMap;
+	private final Map<String, EntityFieldInfo> columnNameMap;
 
 	public EntityMapper(Class<?> entityClass, List<EntityFieldInfo> entityFieldInfos) {
 		super();
 		this.entityClass = entityClass;
 		this.entityFieldInfos = entityFieldInfos;
-		this.filedNameMap = entityFieldInfos.stream().collect(Collectors.toMap(x->x.getFieldName(), v->v));
-		this.columnNameMap = entityFieldInfos.stream().collect(Collectors.toMap(x->x.getColumnName(), v->v));
+		this.filedNameMap = entityFieldInfos.stream().collect(Collectors.toMap(EntityFieldInfo::getFieldName, v->v));
+		this.columnNameMap = entityFieldInfos.stream().collect(Collectors.toMap(EntityFieldInfo::getColumnName, v->v));
 	}
 	
 
