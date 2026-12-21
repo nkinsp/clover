@@ -92,7 +92,7 @@ public class DbContext extends JdbcTemplate{
 	
 	public DbContext(DataSource dataSource) {
 		super(dataSource);
-		this.dbType = this.initDbType();
+		this.dbType = DbType.MYSQL;
 		
 		
 	}

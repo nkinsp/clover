@@ -23,7 +23,6 @@ import com.github.nkinsp.clover.table.TableInfo;
  * 
  * @author yue
  *
- * @param <E>
  */
 public interface BaseRepository<Id, En> {
 
