@@ -1,0 +1,64 @@
+{
+  "reflection": [
+    {
+      "type": "com.github.nkinsp.clover.code.PrimaryKeyGenerator",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.cache.impl.DefaultCacheKeyGenderatorImpl",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.convert.impl.DefaultConvert",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.convert.impl.LongToDateConvert",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.query.DefaultSelectColumnMapperRender",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.code.RepositoryFactoryBean",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.config.DbContextConfiguration",
+      "allDeclaredConstructors": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.code.DbContext",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.code.BaseRepository",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.query.PagingInfo",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.result.Page",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    },
+    {
+      "type": "com.github.nkinsp.clover.result.Rows",
+      "allDeclaredConstructors": true,
+      "allDeclaredMethods": true,
+      "allDeclaredFields": true
+    }
+  ]
+}
